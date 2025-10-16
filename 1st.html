@@ -1,0 +1,75 @@
+// AddPost.js
+import React, { useState } from "react";
+import axios from "axios";
+
+const AddPost = () => {
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await axios.post("https://your-api-endpoint.com/posts", {
+        title,
+        body,
+      });
+
+      setMessage("Post added successfully!");
+      console.log("Response:", response.data);
+
+      // Clear form
+      setTitle("");
+      setBody("");
+    } catch (error) {
+      console.error("Error adding post:", error);
+      setMessage("Failed to add post.");
+    }
+  };
+
+  return (
+    <div className="max-w-md mx-auto mt-10 p-6 border rounded-2xl shadow">
+      <h2 className="text-2xl font-semibold mb-4 text-center">Add a New Post</h2>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="block font-medium mb-1">Title</label>
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Enter post title"
+            required
+            className="w-full border rounded-md px-3 py-2 focus:outline-none focus:ring"
+          />
+        </div>
+
+        <div>
+          <label className="block font-medium mb-1">Body</label>
+          <textarea
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            placeholder="Enter post content"
+            required
+            className="w-full border rounded-md px-3 py-2 focus:outline-none focus:ring"
+            rows="5"
+          />
+        </div>
+
+        <button
+          type="submit"
+          className="w-full bg-blue-600 text-white font-semibold py-2 rounded-md hover:bg-blue-700"
+        >
+          Add Post
+        </button>
+      </form>
+
+      {message && (
+        <p className="mt-4 text-center text-sm text-gray-700">{message}</p>
+      )}
+    </div>
+  );
+};
+
+export default AddPost;
